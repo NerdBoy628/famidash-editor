@@ -1326,7 +1326,7 @@ function structure(x=false,y=false,target=false) {
         (y<=0)?0:tileGrid[y-1][x],
         (x<=0)?0:tileGrid[y][x-1],
         (x+1>=gridSize[0])?0:tileGrid[y][x+1],
-        (y+1>=gridSize[1])?0:tileGrid[y+1][x]
+        (y+1>=gridSize[1])?structureIdx:tileGrid[y+1][x]
     ].map((x)=>(x==target||(x>=structureIdx&&x<structureIdx+20))?1:0);
     let combinations = [
         '[0,0,0,0]',
