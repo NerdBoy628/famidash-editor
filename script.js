@@ -848,8 +848,18 @@ function draw() {
     ];
     if (playtesting) {
         parallaxOffset = [
-            -mod(-camera.x-((playtestState.parallaxScroll-(!nes.cpu.mem[0x05BB]&&playtestState.x>0?1:0))/144*9*cellSize)*camera.z,(camera.z*cellSize*9)),
-            -mod(-camera.y+(playtestState.y-2270*gridSize[1]-580)*camera.z*4.5/256,(camera.z*cellSize*4.5))
+            -mod(
+                -camera.x-((
+                    playtestState.parallaxScroll-
+                    (!nes.cpu.mem[0x05BB]&&playtestState.x>0?1:0)
+                    +startPos[0]*16
+                )/144*9*cellSize)*camera.z,
+                camera.z*cellSize*9
+            ),
+            -mod(
+                -camera.y+(playtestState.y-2270*gridSize[1]-580)*camera.z*4.5/256,
+                camera.z*cellSize*4.5
+            )
         ];
     };
     for (let x = parallaxOffset[0]; x <= canvas.width; x+=camera.z*cellSize*9) {
@@ -1889,7 +1899,9 @@ function saveMetadata(getText=false) {
     let objectOffsets = '[\n';
     for (let shift of options[14]) {
         if (!(shift[1][0] == 0 && shift[1][1] == 0)) {
-            objectOffsets += `\t\t{\n\t\t\tcoordinates: ${shift[0]},\n`;
+            let shiftList = JSON.parse(shift[0]);
+            shiftList[0] -= getText?startPos[0]:0;
+            objectOffsets += `\t\t{\n\t\t\tcoordinates: [${shiftList}],\n`;
             if (shift[1][0] != 0) objectOffsets += `\t\t\toffsetX: ${shift[1][0]},\n`;
             if (shift[1][1] != 0) objectOffsets += `\t\t\toffsetY: ${shift[1][1]},\n`;
             objectOffsets += '\t\t},\n';
