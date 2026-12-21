@@ -41,6 +41,7 @@ select, input[type=number] {
     border-radius: 10px;
     padding: 5px;
 }
+input[type=text] {text-align: center}
 input[type=text], #gmdOffsetX, #gmdOffsetY {
     font-family: Pusab;
     color: white;
@@ -249,6 +250,7 @@ input[type=checkbox] { width: 30px; height: 30px }
     border-bottom: 5px solid #0aa;
 }
 .menuPopup {
+    display: none;
     position: absolute;
     overflow: scroll;
     scrollbar-width: none;
@@ -272,6 +274,9 @@ input[type=checkbox] { width: 30px; height: 30px }
     padding: 10px;
     width: 75vw;
     table-layout: fixed;
+    & img { opacity: .7 } /* speed/gamemode selectors */
+    & canvas { width: 280px; height: 70px; margin: 0px } /* color selectors */
+    & input[type=number] { width: 100px }
 }
 #editorSettings > table > tbody > tr > td > h2 {
     display: flex;
@@ -325,6 +330,7 @@ td { vertical-align: top; text-align: center }
     width: 0px;
     height: 94px;
     transition: width .5s ease;
+    & > button { text-wrap: nowrap }
 }
 .saveButton {
     width: 120px;
@@ -344,4 +350,8 @@ td { vertical-align: top; text-align: center }
     top: 140px;
     width: 180px;
     height: 80px;
+    & > button {
+        width: 30px; height: 30px; 
+        flex: 1 1 auto;
+    }
 }

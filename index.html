@@ -17,10 +17,10 @@
     <img id="redo" class="roundButtonImg" src="ui/redo.png" style="left: 141px; top: 21px">
     <img id="btn-1" class="roundButtonImg" src="ui/trash.png" style="left: 261px; top: 21px">
     <div id="saveContainer">
-        <button id="exportFdlvl" class="smallButton grayButton saveButton" style="left: 0px; top: 7px; width: 140px; text-wrap:nowrap">Save FDLVL</button>
-        <button id="loadFdlvl" class="smallButton grayButton saveButton" style="left: 0px; top: 47px; width: 140px; text-wrap:nowrap">Load FDLVL</button>
-        <button id="exportRom" class="smallButton grayButton saveButton" style="left: 150px; top: 7px; width: 140px; text-wrap:nowrap">Export ROM</button>
-        <button id="exportImage" class="smallButton grayButton saveButton" style="left: 150px; top: 47px; width: 140px; text-wrap:nowrap">Export PNG</button>
+        <button id="exportFdlvl" class="smallButton grayButton saveButton" style="left: 0px; top: 7px; width: 140px">Save FDLVL</button>
+        <button id="loadFdlvl" class="smallButton grayButton saveButton" style="left: 0px; top: 47px; width: 140px">Load FDLVL</button>
+        <button id="exportRom" class="smallButton grayButton saveButton" style="left: 150px; top: 7px; width: 140px">Export ROM</button>
+        <button id="exportImage" class="smallButton grayButton saveButton" style="left: 150px; top: 47px; width: 140px">Export PNG</button>
         <button id="save" class="smallButton grayButton saveButton" style="left: 300px; top: 7px">Save TMX</button>
         <button id="load" class="smallButton grayButton saveButton" style="left: 300px; top: 47px">Load TMX</button>
     </div>
@@ -86,32 +86,32 @@
             <button id="toggleSprites" style="width: 160px; height: 30px" class="smallButton grayButton" onclick="toggleLayer(1)">Hide Sprites</button>
         </div>
         <div id="transformContainer" class="rectButton">
-            <button style="width: 30px; height: 30px; flex: 1 1 auto" class="smallButton grayButton" onclick="rotate(1)">↻</button>
-            <button style="width: 30px; height: 30px; flex: 1 1 auto" class="smallButton grayButton" onclick="rotate(-1)">↺</button><br>
-            <button style="width: 30px; height: 30px; flex: 1 1 auto" class="smallButton grayButton" onclick="flip(-1)">↔︎</button>
-            <button style="width: 30px; height: 30px; flex: 1 1 auto" class="smallButton grayButton" onclick="flip(1)">↕︎</button>
+            <button class="smallButton grayButton" onclick="rotate(1)">↻</button>
+            <button class="smallButton grayButton" onclick="rotate(-1)">↺</button><br>
+            <button class="smallButton grayButton" onclick="flip(-1)">↔︎</button>
+            <button class="smallButton grayButton" onclick="flip(1)">↕︎</button>
         </div>
         <button id="swipeButton" class="rectButton" style="right: 30px; top: 140px; width: 90px; height: 80px; font-size: 18px" hidden>SWIPE</button>
     </div>
-    <div id="levelSettings" class="menuPopup" style="display: none">
+    <div id="levelSettings" class="menuPopup">
         <h1>Level Settings</h1>
         <table class="settingsTable"><tr><td>
             <h2>Speed:</h2>
-            <img id="setSpeed5" src="sprites/109_0.png" style="height: 50px; opacity: .7">
-            <img id="setSpeed1" src="sprites/20_0.png" style="height: 50px; opacity: .7">
+            <img id="setSpeed5" src="sprites/109_0.png" style="height: 50px">
+            <img id="setSpeed1" src="sprites/20_0.png" style="height: 50px">
             <img id="setSpeed0" src="sprites/21_0.png" style="height: 60px; opacity: 1">
-            <img id="setSpeed2" src="sprites/22_0.png" style="height: 50px; opacity: .7">
-            <img id="setSpeed3" src="sprites/32_0.png" style="height: 50px; opacity: .7">
-            <img id="setSpeed4" src="sprites/33_0.png" style="height: 50px; opacity: .7">
+            <img id="setSpeed2" src="sprites/22_0.png" style="height: 50px">
+            <img id="setSpeed3" src="sprites/32_0.png" style="height: 50px">
+            <img id="setSpeed4" src="sprites/33_0.png" style="height: 50px">
             <h2>Gamemode:</h2>
-            <img id="setGamemode0" src="icon/cube.png" style="height: 40px; margin: 0px">
-            <img id="setGamemode1" src="icon/ship.png" style="height: 30px; margin: 0px; opacity: .7">
-            <img id="setGamemode2" src="icon/ball_0.png" style="height: 30px; margin: 0px; opacity: .7">
-            <img id="setGamemode3" src="icon/ufo.png" style="height: 30px; margin: 0px; opacity: .7">
-            <img id="setGamemode6" src="icon/wave.png" style="height: 30px; margin: 0px; opacity: .7">
-            <img id="setGamemode4" src="icon/robot.png" style="height: 30px; margin: 0px; opacity: .7">
-            <img id="setGamemode5" src="icon/spider.png" style="height: 30px; margin: 0px; opacity: .7">
-            <img id="setGamemode7" src="icon/swing.png" style="height: 30px; margin: 0px; opacity: .7">
+            <img id="setGamemode0" src="icon/cube.png" style="height: 40px; margin: 0px; opacity: 1">
+            <img id="setGamemode1" src="icon/ship.png" style="height: 30px; margin: 0px">
+            <img id="setGamemode2" src="icon/ball_0.png" style="height: 30px; margin: 0px">
+            <img id="setGamemode3" src="icon/ufo.png" style="height: 30px; margin: 0px">
+            <img id="setGamemode6" src="icon/wave.png" style="height: 30px; margin: 0px">
+            <img id="setGamemode4" src="icon/robot.png" style="height: 30px; margin: 0px">
+            <img id="setGamemode5" src="icon/spider.png" style="height: 30px; margin: 0px">
+            <img id="setGamemode7" src="icon/swing.png" style="height: 30px; margin: 0px">
             <h2 style="display: flex; align-items: center; justify-content: center;">Platformer Mode:
             <input id="setPlatformer" type="checkbox" style="width: 30px; height: 30px"></h2>
             <h2>Background Color:</h2>
@@ -138,11 +138,11 @@
             <button id="setMax7" class="smallButton">7</button>
             <button id="setMax6" class="smallButton grayButton">6</button>
             <h2>Spawn Y Position:</h2>
-            <input type="text" id="setSpawnHi" maxlength=2 style="font-family: Pusab; text-align: center; width: 50px;" value="B0">
-            <input type="text" id="setSpawnLo" maxlength=2 style="font-family: Pusab; text-align: center; width: 50px;" value="00">
+            <input type="text" id="setSpawnHi" maxlength=2 style="width: 50px" value="B0">
+            <input type="text" id="setSpawnLo" maxlength=2 style="width: 50px" value="00">
             <h2>Scroll Y Position:</h2>
-            <input type="text" id="setScrollHi" maxlength=2 style="font-family: Pusab; text-align: center; width: 50px;" value="02">
-            <input type="text" id="setScrollLo" maxlength=2 style="font-family: Pusab; text-align: center; width: 50px;" value="EF">
+            <input type="text" id="setScrollHi" maxlength=2 style="width: 50px" value="02">
+            <input type="text" id="setScrollLo" maxlength=2 style="width: 50px" value="EF">
             <br><br>
             <button class="smallButton" style="width: 100px; height: 50px; font-size: 30px;"
             onclick="gid('levelSettings').style.display = 'none'">OK</button>
@@ -160,9 +160,9 @@
                 <option value="&#x44;&#x45;&#x4D;&#x4F;&#x4E;">&#x44;&#x65;&#x6D;&#x6F;&#x6E;</option>
             </select>
             <h2>Upper Text:</h2>
-            <input type="text" id="setUpperText" maxlength=15 style="font-family: Pusab; text-align: center; width: 220px;" value="LEVEL">
+            <input type="text" id="setUpperText" maxlength=15 style="width: 220px" value="LEVEL">
             <h2>Lower Text:</h2>
-            <input type="text" id="setLowerText" maxlength=15 style="font-family: Pusab; text-align: center; width: 220px;" value="NAME">
+            <input type="text" id="setLowerText" maxlength=15 style="width: 220px" value="NAME">
             <h2>Song:</h2>
             <select id="songSelect" class="grayButton" style="width: 200px"></select><br>
             <button id="audioLoadButton" class="grayButton" onclick="gid('audioLoad').click()">Upload...</button>
@@ -174,7 +174,7 @@
             <button id="editorSettingsButton" class="smallButton" style="width: 230px; height: 40px; font-size: 25px;">Editor Options</button>
         </td></tr></table>
     </div>
-    <div id="editorSettings" class="menuPopup" style="display: none">
+    <div id="editorSettings" class="menuPopup">
         <h1>Editor Settings</h1>
         <table class="settingsTable" style="width: 37vw"><tr><td style="padding-right: 8vw">
             <h2>Autosave:<input id="autosaveEnable" type="checkbox"></h2>
@@ -190,20 +190,20 @@
             onclick="gid('editorSettings').style.display = 'none'">OK</button>
         </td></tr></table>
     </div>
-    <div id="gmdSettings" class="menuPopup" style="display: none">
+    <div id="gmdSettings" class="menuPopup">
         <h1>GMD Overlay</h1>
         <table class="settingsTable" style="width: 40vw"><tr><td>
             <h2>Drop a GMD file on the editor,<br>or upload here:<input id="gmdLoad" type="file"></h2>
-            <h2>Horizontal offset:</h2><input type="number" id="gmdOffsetX" style="width: 100px" value=0>
-            <h2>Vertical offset:</h2><input type="number" id="gmdOffsetY" style="width: 100px" value=0>
+            <h2>Horizontal offset:</h2><input type="number" id="gmdOffsetX" value=0>
+            <h2>Vertical offset:</h2><input type="number" id="gmdOffsetY" value=0>
             <br><br><button class="smallButton grayButton" style="width: 150px; height: 30px"
             onclick="gmd=null">Clear GMD</button>
             <br><br><button class="smallButton" style="width: 100px; height: 50px; font-size: 30px"
             onclick="gid('gmdSettings').style.display = 'none'">OK</button>
         </td></tr></table>
     </div>
-    <div id="loadingPopup" class="menuPopup smallPopup" style="display: none">Loading...</div>
-    <div id="metadataPopup" class="menuPopup smallPopup" style="display: none">
+    <div id="loadingPopup" class="menuPopup smallPopup">Loading...</div>
+    <div id="metadataPopup" class="menuPopup smallPopup">
         Select Metadata to Load:
         <br><select id="metadataSelect" class="grayButton"></select><br>
     </div>
