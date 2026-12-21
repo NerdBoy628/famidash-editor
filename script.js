@@ -258,16 +258,20 @@ gid('undo').addEventListener('click', undo);
 gid('redo').addEventListener('click', redo);
 gid('saveIcon').addEventListener('click', ()=>{
     if (gid('saveContainer').style.width == '0px') {
-        gid('save').style.opacity = gid('load').style.opacity = gid('exportRom').style.opacity = gid('exportImage').style.opacity = gid('exportFdlvl').style.opacity = '100%';
+        gid('save').style.opacity = gid('load').style.opacity = gid('exportRom').style.opacity = gid('exportImage').style.opacity = gid('exportFdlvl').style.opacity = gid('loadFdlvl').style.opacity = '100%';
         gid('saveContainer').style.width = '480px';
     } else {
-        gid('save').style.opacity = gid('load').style.opacity = gid('exportRom').style.opacity = gid('exportImage').style.opacity = gid('exportFdlvl').style.opacity = '0%';
+        gid('save').style.opacity = gid('load').style.opacity = gid('exportRom').style.opacity = gid('exportImage').style.opacity = gid('exportFdlvl').style.opacity = gid('loadFdlvl').style.opacity = '0%';
         gid('saveContainer').style.width = '0px';
     }
 });
 gid('save').addEventListener('click', save);
 gid('load').addEventListener('click', ()=>{gid('fileLoad').click()});
-gid('fileLoad').addEventListener('change', (e)=>{load(e.target.files[0])});
+gid('fileLoad').addEventListener('change', (e)=>{
+    let file = e.target.files[0];
+    if (file.name.endsWith('.fdlvl')) { loadFDLVL(file) }
+    else { load(file) };
+});
 gid('exportRom').addEventListener('click', async ()=>{
     let currentState = JSON.stringify([tileGrid,spriteGrid,gridSize,options,startPos]);
     if (currentState!=compiledState) {
@@ -285,6 +289,7 @@ gid('exportRom').addEventListener('click', async ()=>{
 });
 gid('exportImage').addEventListener('click', exportImage);
 gid('exportFdlvl').addEventListener('click', saveFDLVL);
+gid('loadFdlvl').addEventListener('click', ()=>{gid('fileLoad').click()});
 gid('play').addEventListener('click', async ()=>{
     if (playtesting) {
         playtesting = false;

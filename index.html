@@ -18,6 +18,7 @@
     <img id="btn-1" class="roundButtonImg" src="ui/trash.png" style="left: 261px; top: 21px">
     <div id="saveContainer">
         <button id="exportFdlvl" class="smallButton grayButton saveButton" style="left: 0px; top: 7px; width: 140px; text-wrap:nowrap">Save FDLVL</button>
+        <button id="loadFdlvl" class="smallButton grayButton saveButton" style="left: 0px; top: 47px; width: 140px; text-wrap:nowrap">Load FDLVL</button>
         <button id="exportRom" class="smallButton grayButton saveButton" style="left: 150px; top: 7px; width: 140px; text-wrap:nowrap">Export ROM</button>
         <button id="exportImage" class="smallButton grayButton saveButton" style="left: 150px; top: 47px; width: 140px; text-wrap:nowrap">Export PNG</button>
         <button id="save" class="smallButton grayButton saveButton" style="left: 300px; top: 7px">Save TMX</button>
@@ -206,7 +207,7 @@
         Select Metadata to Load:
         <br><select id="metadataSelect" class="grayButton"></select><br>
     </div>
-    <input type="file" id="fileLoad" accept=".tmx,.xml" hidden>
+    <input type="file" id="fileLoad" accept=".tmx,.xml,.fdlvl" hidden>
     <script src="fdcompiler/cc65.js"></script>
     <script src="fdcompiler/ca65.js"></script>
     <script src="fdcompiler/ld65.js"></script>
