@@ -499,7 +499,7 @@ canvas.addEventListener('wheel', (e)=>{
 }, { passive: false });
 canvas.addEventListener('mousedown', (e)=>{
     e.preventDefault();
-    if (gid('levelSettings').style.display != 'none') return;
+    if (gid('levelSettings').style.display == 'block') return;
     if (playtesting) return;
     [drag[0],drag[1]] = mousepos;
     if (e.button == 0) {
@@ -689,7 +689,7 @@ document.addEventListener('keydown', (e)=>{
         e.preventDefault();
         navigator.clipboard.writeText(JSON.stringify(selectionGrid));
     };
-    if (e.key == 'v' && (e.ctrlKey||e.metaKey) && gid('levelSettings').style.display == 'none') {
+    if (e.key == 'v' && (e.ctrlKey||e.metaKey) && gid('levelSettings').style.display != 'block') {
         e.preventDefault();
         navigator.clipboard.readText().then((pastedText)=>{selectionGrid = JSON.parse(pastedText)});
     };
