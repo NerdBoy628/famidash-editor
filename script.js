@@ -33,9 +33,9 @@ for (let context of [parallaxCtx, groundCtx, tilesetCtx, attemptCtx, setBgCtx, s
 const [parallaxImg,noParallaxImg,groundImg,attemptImg,playerImg,startPosImg,colorsImg]
     = ['parallax.bmp','noparallax.bmp','ground.bmp','attempt.png','icon/cube.png','startpos.png','colors.png']
     .map(i => Object.assign(new Image(), {src: i}));
-let tileImg = new Image(); tileImg.src = `tilesets/BlocksaSpikesaSawsaSlopesnone.png`;
-let spriteImg = new Image(); spriteImg.src = `sprites.png`;
-let previewSpriteImg = new Image();
+const tileImg = new Image(); tileImg.src = `tilesets/BlocksaSpikesaSawsaSlopesnone.png`;
+const spriteImg = new Image(); spriteImg.src = `sprites.png`;
+const spriteSheet = new Image(); spriteSheet.src = 'spritesheet.png';
 
 let fileHandle, autosaveTimeout;
 let compiledState = false; //editor state from when game was last compiled, don't recompile if identical to current state
@@ -192,13 +192,6 @@ function preloadImages() {
             for (let slopes of ['a','none']) {
                 const img = new Image();
                 img.src = `tilesets/Blocks${blocks}Spikes${spikes}SawsaSlopes${slopes}.png`;
-                imgPreload.push(img);
-            }}};
-    for (let i = 0; i < 128; i++) {
-        if (spriteFrames[i]) {
-            for (let j = 0; j < spriteFrames[i]; j++) {
-                const img = new Image();
-                img.src = `sprites/${i}_${j}.png`;
                 imgPreload.push(img);
             }}};
 };
@@ -837,7 +830,6 @@ function drawCell(set, cx, cy, dx, dy, context=ctx) {
     };
 };
 function draw() {
-    if (imgPreload.length == 0) preloadImages();
     if (!prefs[3]) {bgColor = 146; groundColor = 130; objColor = 176};
     if (playtesting) {
         [bgColor, groundColor, objColor] = [playtestState.bgColor, playtestState.groundColor, playtestState.objColor]
@@ -932,7 +924,6 @@ function draw() {
                 try {shift = options[14].find(i=>i[0]==JSON.stringify([x,y]))} catch {};
                 if (shift) {shift = structuredClone(shift[1])} else {shift = [0,0]};
                 if ((prefs[4] || playtesting) && spriteFrames[spriteGrid[y][x]]) {
-                    previewSpriteImg.src = `sprites/${spriteGrid[y][x]}_0.png`;
                     const previewOffsets = {
                         16: [0,-8], 18: [0,-8], 103:[0,-8], 104:[0,-8],
                         24: [-8,0], 95: [-8,0], 96: [-8,0], 97: [-8,0],
@@ -944,15 +935,13 @@ function draw() {
                         shift[1] += previewOffsets[spriteGrid[y][x]][1];
                     };
                     if (layerShown[1]) {
+                        const sprite = SPRITESHEET_DATA.sprites[`${spriteGrid[y][x]}_0.png`];
                         ctx.drawImage(
-                            previewSpriteImg,
-                            (x+shift[0]/16)*cellSize*camera.z + camera.x, (y+shift[1]/16)*cellSize*camera.z + camera.y,
-                            cellSize*camera.z*previewSpriteImg.naturalWidth/16, cellSize*camera.z*previewSpriteImg.naturalHeight/16
+                            spriteSheet, sprite.x, sprite.y, sprite.width, sprite.height,
+                            (x+(shift[0]+sprite.trimX)/16)*cellSize*camera.z + camera.x,
+                            (y+(shift[1]+sprite.trimY)/16)*cellSize*camera.z + camera.y,
+                            cellSize*camera.z*sprite.width/16, cellSize*camera.z*sprite.height/16
                         );
-                    };
-                    if (previewSpriteImg.naturalWidth == 0) {
-                        console.log('Image unloaded');
-                        imgPreload = [];
                     };
                 } else {
                     drawCell(
@@ -1163,7 +1152,6 @@ async function exportImage() {
                     try {shift = options[14].find(i=>i[0]==JSON.stringify([x,y]))} catch {};
                     if (shift) {shift = structuredClone(shift[1])} else {shift = [0,0]};
                     if (prefs[4] && spriteFrames[spriteGrid[y][x]]>0) {
-                        previewSpriteImg.src = `sprites/${spriteGrid[y][x]}_0.png`;
                         const previewOffsets = {
                             16: [0,-8], 18: [0,-8], 103:[0,-8], 104:[0,-8],
                             24: [-8,0], 95: [-8,0], 96: [-8,0], 97: [-8,0],
@@ -1175,10 +1163,11 @@ async function exportImage() {
                             shift[1] += previewOffsets[spriteGrid[y][x]][1];
                         };
                         if (layerShown[1]) {
+                            const sprite = SPRITESHEET_DATA.sprites[`${spriteGrid[y][x]}_0.png`];
                             imageCtx.drawImage(
-                                previewSpriteImg,
-                                (x+shift[0]/16)*16, (y+shift[1]/16)*16,
-                                16*previewSpriteImg.naturalWidth/16, 16*previewSpriteImg.naturalHeight/16
+                                spriteSheet, sprite.x, sprite.y, sprite.width, sprite.height,
+                                (x+(shift[0]+sprite.trimX)/16)*16, (y+(shift[1]+sprite.trimY)/16)*16,
+                                sprite.width, sprite.height
                             );
                         };
                     } else {
