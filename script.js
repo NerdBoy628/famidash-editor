@@ -704,7 +704,7 @@ document.addEventListener('drop', async (e) => {
         gid('metadataSelect').input = input;
     };
     if (droppedFile.name.endsWith('.fdlvl')) loadFDLVL(droppedFile);
-    if (droppedFile.name.endsWith('.gmd')) loadGMD(droppedFile);
+    if (droppedFile.name.endsWith('.gmd') || droppedFile.name.endsWith('.gdlvl')) loadGMD(droppedFile);
     draw();
 });
 gid('metadataSelect').addEventListener('change', (e)=>{
