@@ -393,15 +393,15 @@ gid('clearButton').addEventListener('click', ()=>{
 gid('settingsButton').addEventListener('click', ()=>{gid('levelSettings').style.display = 'block'});
 for (let i = 0; i < 6; i++) {
     gid(`setSpeed${i}`).addEventListener('mousedown', (e)=>{
-        e.preventDefault(); updateJson(8, parseInt(e.srcElement.id[8]));
+        e.preventDefault(); updateJson(8, parseInt(e.target.id[8]));
     });
 };
 for (let i = 0; i < 8; i++) {
     gid(`setGamemode${i}`).addEventListener('mousedown', (e)=>{
-        e.preventDefault(); updateJson(7, parseInt(e.srcElement.id[11]));
+        e.preventDefault(); updateJson(7, parseInt(e.target.id[11]));
     });
 };
-gid('setPlatformer').addEventListener('change', (e)=>{updateJson(4, e.srcElement.checked)});
+gid('setPlatformer').addEventListener('change', (e)=>{updateJson(4, e.target.checked)});
 gid('setBg').addEventListener('mousedown', (e)=>{
     if (e.offsetX==280 || e.offsetY==70) return;
     if (Math.floor(e.offsetX/280*13)==0) {
@@ -421,42 +421,42 @@ gid('setG').addEventListener('mousedown', (e)=>{
     options[6] = result; setColor(true); draw();
 });
 for (let i = 0; i < 4; i++) {
-    gid(`setBlock${'ABCD'[i]}`).addEventListener('mousedown', (e)=>{updateJson(0, e.srcElement.id[8])});
+    gid(`setBlock${'ABCD'[i]}`).addEventListener('mousedown', (e)=>{updateJson(0, e.target.id[8])});
 };
 for (let i = 0; i < 3; i++) {
-    gid(`setSpike${'ABC'[i]}`).addEventListener('mousedown', (e)=>{updateJson(1, e.srcElement.id[8])});
+    gid(`setSpike${'ABC'[i]}`).addEventListener('mousedown', (e)=>{updateJson(1, e.target.id[8])});
 
     gid(`setSprite${'ABC'[i]}`).addEventListener('mousedown', (e)=>{
         const spriteSets = ['DECO1','DECOCLOUD','EXTRASPRITES1'];
-        updateJson(3,spriteSets['ABC'.indexOf(e.srcElement.id[9])]);
+        updateJson(3,spriteSets['ABC'.indexOf(e.target.id[9])]);
     });
 };
-gid('setSlopes').addEventListener('change', (e)=>{updateJson(2, e.srcElement.checked)});
+gid('setSlopes').addEventListener('change', (e)=>{updateJson(2, e.target.checked)});
 for (let i = 6; i <= 7; i++) {
     gid(`setMax${i}`).addEventListener('mousedown', (e)=>{
         e.preventDefault();
-        updateJson(9, parseInt(e.srcElement.id[6]));
+        updateJson(9, parseInt(e.target.id[6]));
     });
 };
-gid('setStars').addEventListener('input', (e)=>{updateJson(10, parseInt(e.srcElement.value))});
-gid('setDifficulty').addEventListener('change', (e)=>{updateJson(11, e.srcElement.value)});
-gid('setUpperText').addEventListener('input', (e)=>{updateJson(12, e.srcElement.value)});
-gid('setLowerText').addEventListener('input', (e)=>{updateJson(13, e.srcElement.value)});
-gid('setSpawnHi').addEventListener('change', (e)=>{updateJson(15, parseInt(0+e.srcElement.value,16))});
-gid('setSpawnLo').addEventListener('change', (e)=>{updateJson(16, parseInt(0+e.srcElement.value,16))});
-gid('setScrollHi').addEventListener('change', (e)=>{updateJson(17, parseInt(0+e.srcElement.value,16))});
-gid('setScrollLo').addEventListener('change', (e)=>{updateJson(18, parseInt(0+e.srcElement.value,16))});
+gid('setStars').addEventListener('input', (e)=>{updateJson(10, parseInt(e.target.value))});
+gid('setDifficulty').addEventListener('change', (e)=>{updateJson(11, e.target.value)});
+gid('setUpperText').addEventListener('input', (e)=>{updateJson(12, e.target.value)});
+gid('setLowerText').addEventListener('input', (e)=>{updateJson(13, e.target.value)});
+gid('setSpawnHi').addEventListener('change', (e)=>{updateJson(15, parseInt(0+e.target.value,16))});
+gid('setSpawnLo').addEventListener('change', (e)=>{updateJson(16, parseInt(0+e.target.value,16))});
+gid('setScrollHi').addEventListener('change', (e)=>{updateJson(17, parseInt(0+e.target.value,16))});
+gid('setScrollLo').addEventListener('change', (e)=>{updateJson(18, parseInt(0+e.target.value,16))});
 updateJson(0,options[0]);
 gid('audioLoad').addEventListener('change', (e)=>{
     if (levelSong.src) URL.revokeObjectURL(levelSong.src);
-    levelSong.src = URL.createObjectURL(e.srcElement.files[0]);
-    gid('audioLoadButton').textContent = e.srcElement.files[0].name.split('.').slice(0, -1).join('.');
+    levelSong.src = URL.createObjectURL(e.target.files[0]);
+    gid('audioLoadButton').textContent = e.target.files[0].name.split('.').slice(0, -1).join('.');
 });
 gid('saveMetadata').addEventListener('click', saveMetadata);
 gid('loadMetadata').addEventListener('click', ()=>{navigator.clipboard.readText().then((pastedText)=>{loadMetadata(pastedText)})});
 gid('editorSettingsButton').addEventListener('click', ()=>{gid('editorSettings').style.display = 'block'});
 gid('gmdButton').addEventListener('click', ()=>{gid('gmdSettings').style.display = 'block'});
-gid('gmdLoad').addEventListener('change', (e)=>{loadGMD(e.srcElement.files[0])});
+gid('gmdLoad').addEventListener('change', (e)=>{loadGMD(e.target.files[0])});
 for (let i = 0; i < prefNames.length; i++) {
     gid(`${prefNames[i]}Enable`).addEventListener('click', ()=>{prefsButton(i)})
 };
@@ -747,7 +747,7 @@ function createTileButtons() {
             //btnctx.fillRect(0,16,16,8)
             //btnctx.fillStyle = '#000';
             //btnctx.fillText(i,1,24);
-            btn.addEventListener('click', (e)=>{selectTile(e.srcElement.idx)});
+            btn.addEventListener('click', (e)=>{selectTile(e.target.idx)});
             container.appendChild(btn);
         }
         let spacer = document.createElement('div');
@@ -766,7 +766,7 @@ function createTileButtons() {
         newTabctx.imageSmoothingEnabled = false;
         let [x,y] = [icon%16,Math.floor(icon/16)%16];
         newTabctx.drawImage((icon<256?tileImg:spriteImg),-x*16,-y*16,256,256);
-        newTab.addEventListener('click', (e)=>{setTab(e.srcElement.idx)});
+        newTab.addEventListener('click', (e)=>{setTab(e.target.idx)});
         gcl('tabContainer').appendChild(newTab);
     }
     
