@@ -284,6 +284,7 @@ gid('exportImage').addEventListener('click', exportImage);
 gid('exportFdlvl').addEventListener('click', saveFDLVL);
 gid('loadFdlvl').addEventListener('click', ()=>{gid('fileLoad').click()});
 gid('play').addEventListener('click', async ()=>{
+    if (gid('play').classList.contains('disabled')) return;
     if (playtesting) {
         playtesting = false;
         gid('play').src = 'ui/play.png';
@@ -294,7 +295,12 @@ gid('play').addEventListener('click', async ()=>{
             nes.reloadROM();
         } else {
             compiledState = currentState;
-            await buildMain();
+            gid('play').classList.add('disabled');
+            try {
+                await buildMain();
+            } finally {
+                gid('play').classList.remove('disabled');
+            }
         };
         playtesting = true;
         gid('play').src = 'ui/pause.png';

@@ -83,6 +83,7 @@ input[type=checkbox] { width: 30px; height: 30px }
     -ms-interpolation-mode: initial;
     width: 96px;
     transition: transform 0.3s cubic-bezier(1,2.95,0,-0.4);
+    &.disabled {filter: brightness(60%)}
 }
 .roundButtonImg:active, .rectButton:active, .toolButton:active, .smallButton:active { transform: scale(1.08) }
 .smallButton {
