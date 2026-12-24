@@ -1,23 +1,58 @@
-import sys
-import argparse
-import csv
-import pathlib
-import itertools
-import math
-import binpacking
-import json5
-import aart_lz
-import json
-import hashlib
+import asyncio
+import sys, pathlib, math, csv, json, json5
+import itertools, binpacking, hashlib
 import xml.etree.ElementTree as eltree
 from collections.abc import Iterable
-
-own_path = pathlib.Path(sys.path[0]).resolve()
 
 def chunks(lst, n):
 	"""Yield successive n-sized chunks from lst."""
 	for i in range(0, len(lst), n):
 		yield lst[i:i + n]
+
+def aart_lz_compress(input_data : bytearray): #taken from aart_lz.py
+    def find_subarray(arr, sub_arr):
+        sub_len = len(sub_arr)
+        for i in range(len(arr) - sub_len + 1):
+            if arr[i:i+sub_len] == sub_arr:
+                return i
+        return -1
+    
+    LEN_BUFFER = 256
+    final = []
+    buf = [0]*LEN_BUFFER
+    buf_ind = 0
+    for data in chunks(input_data, LEN_BUFFER):
+        data = list(data)
+        data += [0] * (LEN_BUFFER - len(data))
+        index = 0
+        aux = []
+        while index < LEN_BUFFER:
+            aux.append(data[index])
+            find_ind = find_subarray(buf,aux)
+            if find_ind == -1 or index == LEN_BUFFER-1 or (len(aux) > 0x70 and find_ind != -1):
+                if len(aux) > 1:
+                    find_ind = find_subarray(buf,aux[:-1])
+                    final.append(len(aux[:-1]))
+                    final.append(find_ind)
+                    final.append(data[index])
+                    for i in aux[:-1]:
+                        buf[buf_ind] = i
+                        buf_ind += 1
+                        buf_ind %= 256
+                    buf[buf_ind] = data[index]
+                    buf_ind += 1
+                    buf_ind %= 256
+                elif len(aux) == 1:
+                    final.append(0x80)
+                    final.append(data[index])
+                    buf[buf_ind] = data[index]
+                    buf_ind += 1
+                    buf_ind %= 256
+                aux = []
+            index += 1
+        #print(buf==data)
+    final.append(0xFF)
+    return bytearray(final)
 
 def getPropFormatted(i, prop, prefix = None, validPrefixVals = None, globalPrefix = "") -> str:
 		if prefix and i[prop] in validPrefixVals:
@@ -62,7 +97,7 @@ def get_split_point_in_rle_data(data : Iterable[int], split_point : int):
 			ptr += 2
 	return lastptr
 
-def split_rle_data_into_compressed_banks(data : Iterable[int], first_meta_ptr : int, compressed_banks_sizes : list[int]):
+async def split_rle_data_into_compressed_banks(data : Iterable[int], first_meta_ptr : int, compressed_banks_sizes : list[int]):
 	out_data = []
 	meta_ptr = first_meta_ptr
 	idx = 0
@@ -83,12 +118,13 @@ def split_rle_data_into_compressed_banks(data : Iterable[int], first_meta_ptr : 
 				bet_data = data[0:get_split_point_in_rle_data(data, bet_size - 3)] + [0x7F, 0x7F, meta_ptr] # Meta seq
 				og_size = get_split_point_in_rle_data(data, bet_size - 3)
 			print(f"\t\tBet: {100-bet}%, Real size: {len(bet_data)} -> ", end = "", flush = True)
-			compressed_data = aart_lz.compress(bet_data)
+			compressed_data = aart_lz_compress(bet_data)
 			print(f"{len(compressed_data)}, Real compression: {100-(len(compressed_data) / len(bet_data) * 100) : .4}%")
 			if (len(compressed_data) <= compressed_bank_size):
 				break
 			# AW DANGIT
 			bet += 1 # %
+			await asyncio.sleep(0)
 		out_data.append(compressed_data)
 		data = data[og_size:]
 		meta_ptr += 1
@@ -132,7 +168,7 @@ def getCsvDataFromTmx(fileHandle, layerNames) -> list:
 			idx += 1
 	return lines
 
-def export_bg(folder: pathlib.PurePath, levels: Iterable[dict], include_path : pathlib.Path) -> tuple:
+async def export_bg(folder: pathlib.PurePath, levels: Iterable[dict], include_path : pathlib.Path) -> tuple:
 	# data for all levels, each gets a tuple, they are then binpacked
 	level_data = []
 	# data for split level parts
@@ -193,12 +229,12 @@ def export_bg(folder: pathlib.PurePath, levels: Iterable[dict], include_path : p
 				print(f'Loading cached {inputFileType} level: {level}; ', end = "", flush = True)
 			else:
 				print(f'Loading {inputFileType} level: {level}; ', end = "", flush = True)
-				lz_data = aart_lz.compress(rle_data)
+				lz_data = aart_lz_compress(rle_data)
 				cached_data_path.write_bytes(lz_data)
 				level_cache = {}
 		else:
 			print(f'Loading {inputFileType} level: {level}; ', end = "", flush = True)
-			lz_data = aart_lz.compress(rle_data)
+			lz_data = aart_lz_compress(rle_data)
 			cached_data_path.write_bytes(lz_data)
 			level_cache = {}
 		header = [
@@ -277,7 +313,7 @@ def export_bg(folder: pathlib.PurePath, levels: Iterable[dict], include_path : p
 			else:
 				print("compressing in parts:")
 
-				split_data = split_rle_data_into_compressed_banks(rle_data, len(level_chunk_data), [8192-len(header), 8192])
+				split_data = await split_rle_data_into_compressed_banks(rle_data, len(level_chunk_data), [8192-len(header), 8192])
 				split_files = [cached_data_path.with_suffix(f".{i}.bin") for i in range(len(split_data))]
 
 				[path.write_bytes(data) for path, data in zip(split_files, split_data)]
@@ -670,7 +706,7 @@ def print_around_function(stringA, stringB, function, args):
 	function(*args)
 	print(stringB, end="", flush=True)
 
-def main(csvFolder, metadata, outputFolder):
+async def main(csvFolder, metadata, outputFolder):
 
 	if not metadata.is_file():
 		print("Path to the metadata json5 file is invalid. Please specify a proper file.")
@@ -698,7 +734,7 @@ def main(csvFolder, metadata, outputFolder):
 		include_path.mkdir(parents=True)
 
 	if len(levels) > 0:
-		bg_exp_data = export_bg(csvFolder, filteredMetadata, include_path)
+		bg_exp_data = await export_bg(csvFolder, filteredMetadata, include_path)
 		spr_exp_data = export_spr(csvFolder, filteredMetadata, globalObjectOffsetSettings)
 	else:
 		bg_exp_data = [[], [], []]
@@ -710,3 +746,9 @@ def main(csvFolder, metadata, outputFolder):
 	print_around_function("\t- Level list... ", "Done\n", generate_level_list, (filteredMetadata, include_path))
 	print_around_function("\t- Level table... ", "Done\n", generate_level_table, (levels, bg_exp_data, include_path))
 	print_around_function("\t- Level defines... ", "Done\n", generate_space_defines, (filteredOfficialMetadata, filteredCommunityMetadata, levelSetDefineName, include_path))
+
+csvFolderArg = pathlib.Path('/project/LEVELS/LEVEL DATA/lvlset_HUGE')
+metaFile = pathlib.Path('/project/LEVELS/metadata/lvlset_A_metadata.json5')
+outFolder = pathlib.Path('/project/LEVELS/include/lvlset_A')
+
+task = asyncio.ensure_future(main(csvFolderArg, metaFile, outFolder))

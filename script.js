@@ -2215,11 +2215,6 @@ async function loadGMD(data) {
 
 // COMPILER SCRIPTS
 
-function setProgress(x) {
-    fileLoadProgress = x;
-    //compileButton.style.backgroundImage = `linear-gradient(to right, #59e ${fileLoadProgress*100}%, #444 ${fileLoadProgress*100 + 10}%)`;
-};
-
 let cc65Module = null;
 let ca65Module1 = null;
 let ca65Module2 = null;
@@ -2229,7 +2224,6 @@ let toolchainPromise = initToolchains();
 let pyodidePromise = null;
 let projectZip = fetch('fdcompiler/project.zip', { cache: 'no-store' });
 
-let fileLoadProgress = 0;
 let firstRun = true;
 
 let nes;
@@ -2296,7 +2290,6 @@ async function loadProjectInto(module) {
             module.FS.writeFile(fsPath, content);
         };
         idx++;
-        setProgress(idx / fileKeys.length);
     };
 };
 
@@ -2331,36 +2324,36 @@ async function buildMain() {
     function log(x) {console.log(x); gid('loadingPopup').textContent = x}
     gid('loadingPopup').style.display = 'flex';
     log('Loading files...');
-    if (firstRun) pyodidePromise = loadPyodide();
+    if (firstRun) pyodidePromise = loadPyodide({
+        stdout: (txt) => {
+            console.log(txt);
+            if (txt.includes('compressing in parts')) {
+                log('Compressing level...')
+            };
+        }
+    });
     pyodide = await pyodidePromise;
     try {if (firstRun) await loadProjectInto(pyodide)} catch (e) {
         console.warn('Error unpacking source code, probably means it was already unpacked')
     };
     log('Compiling level...');
 
-    setProgress(0);
     await pyodide.loadPackage('micropip');
-    setProgress(1/16);
     const micropip = await pyodide.pyimport('micropip');
-    setProgress(2/16);
     await micropip.install('binpacking');
-    setProgress(3/16);
     await micropip.install('json5');
-    setProgress(1/4);
     let tmx = await save(true);
     pyodide.FS.writeFile('/project/LEVELS/LEVEL DATA/lvlset_HUGE/stereomadness.tmx',tmx);
     let metadata = saveMetadata(true);
-    let fullMetadata = await (await fetch('fdcompiler/project/LEVELS/metadata/METADATA_TEMPLATE_A.json5', {cache: 'no-store'})).text();
+    let fullMetadata = pyodide.FS.readFile("/project/LEVELS/metadata/METADATA_TEMPLATE_A.json5", { encoding: "utf8" });
     fullMetadata = fullMetadata.replace('--COMPILERPLACEHOLDER--',
         `${metadata.split('level:')[0]}level: "stereomadness",\n${metadata.split('level:')[1].split(',').slice(1).join(',')
         .split('songID:')[0]}songID: "song_${options[19]}",${metadata.split('songID')[1].split(',').slice(1).join(',')}`
     );
     pyodide.FS.writeFile('/project/LEVELS/metadata/lvlset_A_metadata.json5',fullMetadata);
-    setProgress(2/4);
-    await pyodide.runPython(await (await fetch('fdcompiler/project/LEVELS/export_wrapper_js.py', {cache: 'no-store'})).text());
-    setProgress(3/4);
-    await pyodide.runPython(await (await fetch('fdcompiler/project/UTILS/defines_to_asm.py', {cache: 'no-store'})).text());
-    setProgress(4/4);
+    await pyodide.runPythonAsync(`import runpy
+await runpy.run_path("/project/LEVELS/export_levels_js.py")["task"]
+runpy.run_path("/project/UTILS/defines_to_asm.py")`);
 
     log('Buliding ROM...');
     await toolchainPromise;
