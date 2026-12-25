@@ -4,6 +4,7 @@ function gcl(x) {return document.getElementsByClassName(x)[0]};
 function mod(a,b) { return ((a%b)+b)%b };
 function dispToGrid(x,y) {return [Math.floor((x-camera.x)/camera.z/cellSize),Math.floor((y-camera.y)/camera.z/cellSize)]};
 function pinchDist(a,b) {return Math.sqrt((a.clientX-b.clientX)**2 + (a.clientY-b.clientY)**2)};
+function pinchMidpt(a,b) {return [(a.clientX+b.clientX)/2, (a.clientY+b.clientY)/2]};
 
 for (let el of [
     'canvas', 'parallaxCanvas', 'groundCanvas', 'tilesetCanvas', 'attemptCanvas', 'setBg', 'setG', 'gameCanvas', 'imageCanvas', 'gmdCanvas'
@@ -228,9 +229,12 @@ canvas.addEventListener('touchmove', (e)=>{
         const prevZoom = camera.z;
         camera.z = initZoom * (pinchDist(e.touches[0],e.touches[1]) / prevZoomDistance);
         camera.z = Math.max(0.2, Math.min(camera.z, 8));
-        mousepos = [(e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2];
         camera.x += (mousepos[0] - camera.x) * (1 - (camera.z/prevZoom));
         camera.y += (mousepos[1] - camera.y) * (1 - (camera.z/prevZoom));
+        const prevPos = [...mousepos];
+        mousepos = pinchMidpt(e.touches[0], e.touches[1]);
+        camera.x += mousepos[0] - prevPos[0];
+        camera.y += mousepos[1] - prevPos[1];
         draw();
     } else {
         document.dispatchEvent(new MouseEvent('mousemove', {
@@ -657,9 +661,11 @@ document.addEventListener('mouseup', ()=>{
     };
 });
 canvas.addEventListener('touchstart', (e)=>{
-    if (e.touches.length === 2) {
+    if (e.touches.length > 1) {
         prevZoomDistance = pinchDist(e.touches[0], e.touches[1]);
         initZoom = camera.z;
+        mousepos = pinchMidpt(e.touches[0], e.touches[1]);
+        [drag[2],drag[3]] = mousepos;
     } else {
         if (playtesting) {
             document.dispatchEvent(new KeyboardEvent('keydown', {keyCode: 38}));
@@ -673,11 +679,17 @@ canvas.addEventListener('touchstart', (e)=>{
         }));
     };
 });
-canvas.addEventListener('touchend', ()=>{
+canvas.addEventListener('touchend', (e)=>{
     if (playtesting) {
         document.dispatchEvent(new KeyboardEvent('keyup', {keyCode: 38}));
     };
     canvas.dispatchEvent(new MouseEvent('mouseup'));
+    if (e.touches.length == 1) {
+        mousepos = [e.touches[0].clientX,e.touches[0].clientY];
+        [drag[2],drag[3]] = mousepos;
+    } else if (e.touches.length == 0) {
+        mouseState = 0;
+    };
 });
 document.addEventListener('keydown', (e)=>{
     if (e.key == 'z' && (e.ctrlKey||e.metaKey) && !e.shiftKey) {e.preventDefault(); undo()};
