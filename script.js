@@ -262,7 +262,7 @@ gid('saveIcon').addEventListener('click', ()=>{
         gid('saveContainer').style.width = '0px';
     }
 });
-gid('save').addEventListener('click', save);
+gid('save').addEventListener('click', ()=>{save()});
 gid('load').addEventListener('click', ()=>{gid('fileLoad').click()});
 gid('fileLoad').addEventListener('change', (e)=>{
     let file = e.target.files[0];
@@ -2188,7 +2188,7 @@ async function loadFDLVL(data) {
     pointer += 2;
     tileGrid = Array(gridSize[1]);
     for (let y = 0; y < gridSize[1]; y++) {
-        tileGrid[y] = binary.slice(pointer, pointer+gridSize[0]);
+        tileGrid[y] = Array.from(binary.slice(pointer, pointer+gridSize[0]));
         pointer += gridSize[0];
     };
     spriteGrid = Array.from({length: gridSize[1]},()=>Array(gridSize[0]).fill(-1));
