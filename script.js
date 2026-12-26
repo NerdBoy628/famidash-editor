@@ -2218,7 +2218,7 @@ async function loadGMD(data) {
         );
     };
     let text = await data.text();
-    text = text.split('<k>k4</k>	<s>')[1].split('</s>')[0];
+    text = text.replaceAll('	','').split('<k>k4</k><s>')[1].split('</s>')[0];
     
     const base64 = text.replace(/-/g, '+').replace(/_/g, '/')
         .padEnd(text.length + (4 - text.length % 4) % 4, '=');
