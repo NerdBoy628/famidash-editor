@@ -683,12 +683,10 @@ canvas.addEventListener('touchend', (e)=>{
     if (playtesting) {
         document.dispatchEvent(new KeyboardEvent('keyup', {keyCode: 38}));
     };
-    canvas.dispatchEvent(new MouseEvent('mouseup'));
+    document.dispatchEvent(new MouseEvent('mouseup'));
     if (e.touches.length == 1) {
         mousepos = [e.touches[0].clientX,e.touches[0].clientY];
         [drag[2],drag[3]] = mousepos;
-    } else if (e.touches.length == 0) {
-        mouseState = 0;
     };
 });
 document.addEventListener('keydown', (e)=>{
