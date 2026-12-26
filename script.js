@@ -1277,9 +1277,9 @@ function drawShape(preview=false) {
                 if (err<0) {
                     y0 += sy;
                     err += dx;
-                }
+                };
                 x0 += sx;
-            }
+            };
         } else {
             err = dy/2;
             while (y0!=y1) {
@@ -1288,21 +1288,21 @@ function drawShape(preview=false) {
                 if (err<0) {
                     x0 += sx;
                     err += dy;
-                }
+                };
                 y0 += sy;
-            }
+            };
         }
         place(x1,y1)
     };
     if (tool==2) { //draw rectangle
         if (x0>x1) [x0,x1] = [x1,x0];
         if (y0>y1) [y0,y1] = [y1,y0];
-        for (let x = x0; x < x1; x++) {place(x,y0)}
-        for (let y = y0; y < y1; y++) {place(x1,y)}
-        for (let x = x1; x > x0; x--) {place(x,y1)}
-        for (let y = y1; y > y0; y--) {place(x0,y)}
+        for (let x = x0; x < x1; x++) {place(x,y0)};
+        for (let y = y0; y < y1; y++) {place(x1,y)};
+        for (let x = x1; x > x0; x--) {place(x,y1)};
+        for (let y = y1; y > y0; y--) {place(x0,y)};
     };
-    if (tool==3) { //fill
+    if (tool==3 && x0>=0 && x0<gridSize[0] && y0>=0 && y0<gridSize[1]) { //fill
         bucketFill(x0,y0,((selectedTile>255)?spriteGrid:tileGrid)[y0][x0])
     };
     if (tool==4) { //slope
